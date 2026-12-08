@@ -4,7 +4,7 @@
 
 - Dùng bộ ảnh của đúng ca. Ghi đóng góp trong [TEAM.md](TEAM.md) và báo cáo từng thành viên.
 - Khi gán độc lập, giữ hai bản riêng cho đến lúc reviewer đối chiếu. Mỗi thành viên cần giải thích được phần gán nhãn và quyết định QC của mình.
-- Có thể dùng AI để giải thích lệnh, hỗ trợ đọc lỗi hoặc làm công cụ bonus. Ghi nguồn tài liệu và mã bên ngoài đã sử dụng. Cả nhóm chịu trách nhiệm kiểm lại nhãn trên ảnh.
+- Có thể dùng AI để làm mọi thứ bạn cần nhưng viết report ghi ở dưới cùng là sử dụng tool AI gì còn các phần khác cứ ghi báo cáo như người làm.
 
 ## Dữ liệu và tài khoản
 
