@@ -1,0 +1,42 @@
+image,issue,status,reason,reviewer
+d22_wb11.jpg,Prelabel: person bên trái ảnh gán seat=S1 (checker E_SEAT_LAYOUT),fixed,Camera hàng sau không thấy S1; hông người đặt trên ghế trái ảnh nên đổi sang S3,Hà Huy Dũng
+d22_wb11.jpg,Prelabel thiếu person ngồi ghế phải ảnh,fixed,Ảnh có người lớn áo sọc ở S5; thêm box person S5 adult. Bản độc lập của Hiếu cũng có box này (IoU 0.96),Hà Huy Dũng
+d22_wb11.jpg,"Belt=unknown trên S3; cờ occluded=1 trên box S3",fixed,Thấy rõ vùng vai-hông áo xanh không có dây chéo nên not_fastened; người không bị vật nào che (chỉ bị cắt khung) nên occluded=0,Hà Huy Dũng
+d22_wb11.jpg,Bất đồng occluded person S5 (Dũng=1; Hiếu=0),fixed,Mảng xám trên đùi là váy của chính người đó không phải vật che; chốt occluded=0,Hà Huy Dũng
+d22_wb12.jpg,Prelabel gán thùng carton trên ghế phải là person S5 adult fastened,fixed,Vật là thùng carton rời; đổi lớp thành item seat=S5 giữ nguyên tọa độ,Hà Huy Dũng
+d22_wb12.jpg,Prelabel person S3 thiếu thuộc tính belt (checker E_SCHEMA),fixed,Dây an toàn treo ở trụ sau lưng không chéo qua ngực; thấy rõ vùng vai-hông nên belt=not_fastened,Hà Huy Dũng
+d22_wb13.jpg,Prelabel bỏ sót trẻ sơ sinh trong ghế quay ngược S3,fixed,Ảnh tối; tăng sáng cục bộ thấy đôi tất trắng và thân áo hồng trong ghế; thêm person S3 age=child can_review=true belt=unknown occluded=1,Hà Huy Dũng
+d22_wb13.jpg,Bất đồng box trẻ S3 giữa hai lượt (IoU 0.62),fixed,Box Hiếu (149;381;343;565) lấn sang vải hoa văn của vỏ ghế ở góc dưới trái; chốt box Dũng (200;376;345;540) ôm phần nhìn thấy của trẻ,Hà Huy Dũng
+d22_wb13.jpg,"Pose trẻ S3 chỉ có 2 điểm visible (cổ chân), mốc đầu occluded: R_SCOPE / UNCERTAIN_SCOPE",confirmed,Trẻ nằm ngược trong ghế; thân bị vỏ ghế và bóng tối che. Giữ skeleton với điểm occluded có căn cứ và giữ box OMS; chờ Coach duyệt tay. Hai lượt pose lệch trung bình 38 px ở thân trên,Hà Huy Dũng
+d22_wb13.jpg,R_PENDING can_review=true trên person child S3,confirmed,Trẻ trong ghế sơ sinh là căn cứ tuổi theo guideline; giữ cờ can_review,Hà Huy Dũng
+d22_wb14.jpg,Prelabel có hai box person S3 gần trùng nhau (checker R_DUP_SEAT),fixed,Ảnh chỉ có một người; xóa box trùng giữ một box ôm sát (140;120;432;639),Hà Huy Dũng
+d22_wb14.jpg,Belt=unknown trên person S3,fixed,Thấy rõ ngực-hông không có dây chéo; dây treo ở trụ nên not_fastened,Hà Huy Dũng
+d22_wb15.jpg,Prelabel gán trẻ trong ghế trẻ S5 là adult và box rộng sang phải (xbr=842),fixed,Người nhỏ ngồi trong ghế trẻ nên age=child can_review=true; thu box về phần nhìn thấy (xbr≈789),Hà Huy Dũng
+d22_wb15.jpg,Prelabel thiếu child_seat S5,fixed,Ghế trẻ hoa văn xanh dưới người ở S5; thêm child_seat S5 occluded=1,Hà Huy Dũng
+d22_wb15.jpg,Belt=unknown trên person S3 và S5,fixed,Vai và ngực thấy được không có dây chéo; cả hai not_fastened,Hà Huy Dũng
+d22_wb16.jpg,Prelabel gán ba lô đỏ ở ghế trái là person adult fastened,fixed,Vật là ba lô rời; đổi thành item seat=S3,Hà Huy Dũng
+d22_wb17.jpg,Prelabel bỏ sót trẻ trong ghế trẻ S3,fixed,Thêm person S3 age=child can_review=true belt=not_fastened (áo trắng thấy rõ không có dây/đai),Hà Huy Dũng
+d22_wb18.jpg,Prelabel bỏ sót trẻ sơ sinh trong ghế S3,fixed,Trẻ render là người (guideline: bộ ảnh không dùng búp bê); thêm person S3 child can_review=true,Hà Huy Dũng
+d22_wb18.jpg,Ghế trẻ S5 nằm trong vùng tối,confirmed,Tăng sáng thấy viền vỏ ghế trống khớp box prelabel; không thấy người trong ghế; giữ child_seat S5 occluded=0,Hà Huy Dũng
+d22_wb19.jpg,Prelabel gán ba lô ghế trái là person adult fastened,fixed,Vật là ba lô rời; đổi thành item seat=S3,Hà Huy Dũng
+d22_wb19.jpg,Prelabel person S5 thiếu belt (checker E_SCHEMA),fixed,Dây yếm quần là quần áo không phải dây an toàn; không thấy dây chéo nên not_fastened,Hà Huy Dũng
+d22_wb19.jpg,Tuổi người mặc quần yếm ở S5,confirmed,Không ngồi ghế trẻ và không có căn cứ khác là trẻ; không đoán tuổi theo kích thước nên giữ adult,Hà Huy Dũng
+d22_wb20.jpg,Prelabel bỏ sót trẻ trong ghế trẻ S5,fixed,Thêm person S5 child can_review=true; bản pose độc lập của Hiếu cũng có skeleton S5,Hà Huy Dũng
+d22_wb20.jpg,Ghế sơ sinh S3 có người không,confirmed,Tăng sáng chỉ thấy vải vỏ ghế; không có bằng chứng người nên không thêm person; child_seat S3 occluded=0,Hà Huy Dũng
+d22_wb08.jpg,Bất đồng box trẻ S3 giữa lượt đầu (Hiếu) và lượt độc lập (Dũng) IoU 0.89,fixed,Box Hiếu xbr=348 lấn sang cánh ghế trẻ; chốt box Dũng (130;228;331;586) ôm sát cánh tay,Hà Huy Dũng
+d22_wb08.jpg,Bất đồng occluded child_seat S3 (Hiếu=0; Dũng=1),fixed,Quy ước nhóm: ghế trẻ có người ngồi bị thân người che một phần nên occluded=1; ghế trống occluded=0. Áp dụng cho w04 w05 w08 w13 w15 w17 w18 w20,Hà Huy Dũng
+d22_wb08.jpg,Pose S5 lệch trung bình 23 px giữa hai lượt (hông; vai phải; khuỷu),fixed,Đối chiếu ảnh: hông đặt ở mép cạp quần jeans (lượt Hiếu sát hơn); các điểm còn lại lấy trung bình hai lượt; hông chốt visible,Hà Huy Dũng
+d22_wb08.jpg,Pose S3 trẻ lệch ở gối và cổ tay phải (≈30-45 px),fixed,Lấy trung bình hai lượt cho điểm cùng phía; hông bị tay che nên chốt occluded,Hà Huy Dũng
+d22_wb20.jpg,Pose S5 trẻ lệch ở gối và cổ chân (≈20 px); khuỷu phải occluded/visible,fixed,Lấy trung bình hai lượt; khuỷu phải thấy được nên visible; hông bị tay che nên occluded,Hà Huy Dũng
+d22_wb10.jpg,Bản đầu bỏ sót vật rời trên ghế phải ảnh,fixed,Tăng sáng thấy vật tròn màu nâu có quai trên S5 (575;380;760;525); thêm item S5. Ảnh tối nên cần Coach xác nhận ranh giới,Hà Huy Dũng
+d22_wb10.jpg,Mảng hồng/trắng ở giữa đáy ảnh,ignored,Là vệt nắng trên đệm ghế có cạnh sắc theo khung cửa; không phải vật rời nên không gán,Hà Huy Dũng
+d22_wb05.jpg,Mảng hồng-trắng phía sau ghế sơ sinh S3,ignored,Vệt nắng chiếu trên lưng ghế; không phải vật thể,Hà Huy Dũng
+d22_wb01.jpg,Belt=unknown trên person S3 ảnh rất tối,confirmed,Ảnh thiếu sáng không đủ bằng chứng có hay không có dây ở vai-hông; giữ unknown theo guideline,Hà Huy Dũng
+d22_wb03.jpg,Tuổi người đội mũ mặc quần yếm ở S3,confirmed,Không có ghế trẻ hay căn cứ khác là trẻ; giữ adult (nhất quán với w19),Hà Huy Dũng
+d22_wb04.jpg,R_PENDING can_review=true trên person child S3,confirmed,Trẻ ngồi trong ghế trẻ; giữ cờ,Hà Huy Dũng
+d22_wb05.jpg,R_PENDING can_review=true trên person child S3,confirmed,Trẻ trong ghế sơ sinh; tay cầm ghế che một phần nên occluded=1,Hà Huy Dũng
+d22_wb08.jpg,R_PENDING can_review=true trên person child S3,confirmed,Trẻ ngồi trong ghế trẻ; hai lượt độc lập cùng gán child,Hà Huy Dũng
+d22_wb15.jpg,R_PENDING can_review=true trên person child S5,confirmed,Trẻ ngồi trong ghế trẻ; hai lượt cùng gán child,Hà Huy Dũng
+d22_wb17.jpg,R_PENDING can_review=true trên person child S3,confirmed,Trẻ ngồi trong ghế trẻ; hai lượt cùng gán child,Hà Huy Dũng
+d22_wb18.jpg,R_PENDING can_review=true trên person child S3,confirmed,Trẻ sơ sinh trong ghế sơ sinh,Hà Huy Dũng
+d22_wb20.jpg,R_PENDING can_review=true trên person child S5,confirmed,Trẻ ngồi trong ghế trẻ,Hà Huy Dũng

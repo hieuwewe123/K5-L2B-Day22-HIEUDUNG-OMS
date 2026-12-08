@@ -2,7 +2,7 @@
 
 - MSSV: 2A202603294
 - Nhóm: HIEUDUNG, nhóm 2, L2B, ca chiều (class-b)
-- Trạng thái: đã nhập bản gán nháp vào CVAT local; chờ review chéo và chốt nhãn. Chưa phải báo cáo bàn giao cuối.
+- Trạng thái: bản nháp đã được đối chiếu với lượt của Dũng và chốt trong exports/after (xem mục Cập nhật sau review chéo).
 
 ## Phần việc phụ trách
 
@@ -57,5 +57,25 @@ Chưa đối chiếu với bản độc lập của Dũng, chưa ghi nhận revi
 - Bản nháp XML phần Hiếu: work/hieu/oms_first.xml, pose_first.xml, oms_independent.xml, pose_independent.xml. Đây là tệp cục bộ, không phải bốn XML nộp nhóm.
 - Báo cáo checker cục bộ: reports/hieu/oms_first, pose_first, oms_independent, pose_independent.
 - Đã đọc lại dữ liệu qua API CVAT: task 58 có 35 box (16 box phần Hiếu và 19 box prelabel); task 59 có 5 skeleton; task 60 có 11 box; task 61 có 4 skeleton; task 62 chưa có nhãn. Bằng chứng cục bộ: work/hieu/cvat_verification.json.
+
+## Cập nhật sau review chéo (do Hà Huy Dũng ghi)
+
+Hai bên đã export xong rồi mới đối chiếu. Bản nháp trong ZIP gửi Dũng đã được đưa vào bài nộp như sau:
+
+- `hieu_oms_first.xml` (w01–w10) và `hieu_pose_first.xml` (w01, w03, w04, w05) nằm trong `exports/before/`.
+- Bản độc lập `hieu_oms_independent.xml` và `hieu_pose_independent.xml` được lưu trong `exports/independent/` để đối chiếu.
+
+Kết quả đối chiếu:
+
+- OMS độc lập w11/w13/w15/w17 so với lượt đầu của Dũng: 10/11 cặp đạt ngưỡng IoU, không lệch seat, age, belt hay `can_review`.
+- Ca lệch duy nhất là box trẻ w13 (IoU 0,62); reviewer chốt theo ảnh.
+
+Thay đổi trong `exports/after` với phần w01–w10:
+
+- w08: thu box trẻ S3 để không lấn cánh ghế.
+- w10: thêm item S5 bị sót.
+- Ghế trẻ có người: đặt `occluded=1` theo quy ước chung của nhóm.
+
+Pose w01, w03, w04, w05 giữ nguyên. Chi tiết trong `qc/review_log.csv` và `report/team/group_report.md`. Hiếu cần tự đọc lại và xác nhận các thay đổi này trước khi nộp LMS.
 
 Có sử dụng Codex để hỗ trợ setup, đọc guideline, phân công, đề xuất nhãn từ ảnh, nhập bản nháp qua CVAT SDK và soạn hồ sơ. Hai thành viên chịu trách nhiệm kiểm lại nhãn trên ảnh và cập nhật báo cáo theo công việc thực tế.

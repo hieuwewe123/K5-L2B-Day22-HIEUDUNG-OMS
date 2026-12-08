@@ -21,4 +21,4 @@ Giữ các cột của bảng để lệnh tự kiểm đối chiếu MSSV. Đ�
 
 Nhóm có 2 thành viên. Theo xác nhận của Triệu Hoàng Hiếu, thầy cho phép nhóm từ 1–5 người. Checker cục bộ đã được cập nhật theo quy định này; vẫn yêu cầu MSSV không trùng và đúng một báo cáo cá nhân cho mỗi thành viên.
 
-Các mã wXX ở trên tương ứng d22_wbXX.jpg. Đây là phân công, không xác nhận các lượt gán hoặc review đã hoàn thành. Lượt độc lập dùng task riêng và chỉ đối chiếu sau khi hai bên đã export.
+Các mã wXX ở trên tương ứng d22_wbXX.jpg. Lượt độc lập dùng task riêng và chỉ được đối chiếu sau khi hai bên đã export. Trạng thái: lượt đầu, lượt độc lập, review chéo, phiếu QC và review log đã hoàn tất; bản chốt nằm trong exports/after. Xem report/team/group_report.md.
