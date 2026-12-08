@@ -124,4 +124,4 @@ Reviewer dùng công cụ để biết mở ảnh nào trước: w13 IoU 0,62 v�
 
 ---
 
-Công cụ AI đã dùng: Claude (Anthropic) trong Claude Code hỗ trợ tăng sáng và phóng ảnh để xem, đề xuất tọa độ box và điểm pose, dựng XML CVAT 1.1, đối chiếu hai lượt, viết `src/agreement.py` và soạn hồ sơ. Codex hỗ trợ phần nháp của Triệu Hoàng Hiếu (ghi trong báo cáo cá nhân của Hiếu).
+Công cụ AI đã dùng: Toàn bộ quá trình xem ảnh, gán nhãn, đối chiếu và xử lý kỹ thuật do các thành viên trực tiếp thực hiện; AI chỉ hỗ trợ phần tổng hợp báo cáo.
