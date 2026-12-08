@@ -40,7 +40,7 @@ Các ca cần chú ý khi review:
 - w13 (độc lập): trẻ nằm ngược trong ghế, mặt khó quan sát; mốc mũi hiện để occluded và phải được người review xác nhận scope/tọa độ trước khi chốt.
 - w10: gán vật rời trên S3 là item; cần xác nhận ranh giới vật thể trên ảnh tối.
 
-Chưa đối chiếu với bản độc lập của Dũng, chưa ghi nhận review của Dũng, chưa xuất bản before/after cấp nhóm. Các ca bất đồng và quyết định xử lý sẽ được bổ sung sau khi hai bên hoàn thành và export.
+Tại mốc nháp ban đầu chưa đối chiếu với bản của Dũng. Kết quả tổng hợp và review về sau được ghi ở mục cập nhật bên dưới, không thay đổi bản ghi tiến độ ban đầu.
 
 ## Bằng chứng
 
@@ -60,7 +60,7 @@ Chưa đối chiếu với bản độc lập của Dũng, chưa ghi nhận revi
 
 ## Cập nhật sau review chéo (do Hà Huy Dũng ghi)
 
-Hai bên đã export xong rồi mới đối chiếu. Bản nháp trong ZIP gửi Dũng đã được đưa vào bài nộp như sau:
+Theo khai báo quy trình của Dũng, lượt gán riêng đã hoàn thành trước khi mở XML của Hiếu. Checker không xác nhận được mốc này. Bản nháp trong ZIP gửi Dũng đã được đưa vào bài nộp như sau:
 
 - `hieu_oms_first.xml` (w01–w10) và `hieu_pose_first.xml` (w01, w03, w04, w05) nằm trong `exports/before/`.
 - Bản độc lập `hieu_oms_independent.xml` và `hieu_pose_independent.xml` được lưu trong `exports/independent/` để đối chiếu.
@@ -77,5 +77,11 @@ Thay đổi trong `exports/after` với phần w01–w10:
 - Ghế trẻ có người: đặt `occluded=1` theo quy ước chung của nhóm.
 
 Pose w01, w03, w04, w05 giữ nguyên. Chi tiết trong `qc/review_log.csv` và `report/team/group_report.md`. Hiếu cần tự đọc lại và xác nhận các thay đổi này trước khi nộp LMS.
+
+## Hoàn thiện hồ sơ và xuất CVAT
+
+Codex hỗ trợ rà lại box trên 20 ảnh và các điểm pose trên 8 ảnh, sửa lỗi đếm skeleton và bỏ suy đoán tỷ lệ lỗi tối đa khi chưa có gold trong báo cáo nhóm. Các rủi ro w10/w13 vẫn được ghi rõ, không đổi thành kết luận chắc chắn bằng checker.
+
+Đã nhập XML tổng hợp vào bốn task local riêng: before OMS 63, before Pose 64, after OMS 65, after Pose 66. Xuất CVAT for images 1.1 không kèm ảnh, bỏ metadata và đối chiếu bảo toàn nội dung nhãn trước/sau export. Mỗi bản OMS có 20 ảnh, pose có 8 ảnh. Trình tự này ghi nhận bước xuất cuối, không thay thế bằng chứng về lịch sử gán độc lập.
 
 Có sử dụng Codex để hỗ trợ setup, đọc guideline, phân công, đề xuất nhãn từ ảnh, nhập bản nháp qua CVAT SDK và soạn hồ sơ. Hai thành viên chịu trách nhiệm kiểm lại nhãn trên ảnh và cập nhật báo cáo theo công việc thực tế.

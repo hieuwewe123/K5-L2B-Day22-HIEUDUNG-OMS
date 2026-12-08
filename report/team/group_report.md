@@ -33,7 +33,7 @@ Checker chỉ bắt được 4 lỗi của prelabel (w11 S1, w12/w19 thiếu bel
 
 ### Hai lượt gán độc lập
 
-Lượt độc lập làm trong task riêng, từ ảnh. Dũng gán OMS w08; Hiếu gán OMS w11, w13, w15, w17 và pose w08, w13, w20. Chỉ đối chiếu sau khi cả hai đã export. Đo bằng `src/agreement.py`:
+Phần Hiếu được đề xuất bằng Codex, nhập vào các task CVAT local riêng và export trước khi bàn giao. Theo báo cáo cá nhân của Dũng, phần Dũng được gán từ JPEG và dựng XML ngoài CVAT, trước khi mở XML của Hiếu. Dũng gán OMS w08 riêng; Hiếu gán OMS w11, w13, w15, w17 và pose w08, w13, w20 riêng. Mốc chưa xem bản kia là thông tin do thành viên khai trong báo cáo, không phải điều checker có thể xác nhận. Sau khi có các bản XML, Dũng đối chiếu bằng `src/agreement.py`. Bốn XML tổng hợp before/after sau đó được nhập và xuất lại qua bốn task CVAT local riêng; thao tác xuất lại này không thay thế hay chứng minh lượt gán độc lập ban đầu.
 
 | Phần | Kết quả |
 |---|---|
@@ -55,7 +55,7 @@ Cách reviewer xử lý (chi tiết trong [review_log.csv](../../qc/review_log.c
 |---|---|---:|---|---|---|
 | d22_wb13.jpg | S3 | 2 (ID 16, 17) | ID 1 occluded | `UNCERTAIN_SCOPE`, giữ skeleton và box | `reports/after/issues.csv` dòng R_SCOPE; review_log w13 |
 
-Bảy người còn lại trong 8 ảnh pose có ≥ 6 điểm visible và mốc đầu, đều có skeleton với seat trùng box OMS. `verify-submission` kiểm cả liên kết skeleton–box.
+Chín skeleton còn lại trong 8 ảnh pose có ≥ 6 điểm visible và mốc đầu, đều có seat trùng box OMS. Tổng cộng có 10 skeleton, trong đó w13 S3 chưa đủ scope. `verify-submission` kiểm cả liên kết skeleton–box.
 
 ## QC và quyết định bàn giao
 
@@ -66,14 +66,29 @@ Bảy người còn lại trong 8 ảnh pose có ≥ 6 điểm visible và mốc
 
 1. Bản after: 0 ERROR. Mọi REVIEW còn lại là cờ trẻ bật đúng quy định, hoặc ca scope đã ghi bằng chứng.
 2. Trên 5 ảnh gán hai lần, 13/14 cặp box đạt ngưỡng IoU của grader. Không có box chỉ một bên thấy. Seat, age, belt, `can_review` khớp 100% giữa hai lượt. Ca dưới ngưỡng (w13) đã phân xử theo ảnh.
-3. Không trẻ nào bị bỏ sót hay gán adult trong bản after. Đây là điều kiện Rework cứng.
-4. Rủi ro còn lại, đã ghi để Coach đối chiếu gold: box và pose trẻ w13 trong ảnh tối; item S5 w10 mới thêm khi review. Nếu gold khác ở cả hai, tỷ lệ lỗi tối đa 2/41 ≈ 4,9%, vẫn trong ngưỡng Release ≤ 5%. Nếu gold lệch thêm, nhóm chuyển Hold và sửa lại.
+3. Theo kết quả quan sát và review của nhóm, các trẻ nhận diện được đã có box child. Checker không phát hiện được người bị bỏ sót; điều kiện Rework liên quan đến trẻ vẫn cần Coach đối chiếu gold.
+4. Rủi ro đã biết: box và pose trẻ w13 trong ảnh tối; item S5 w10 mới thêm khi review. Đây không phải danh sách đầy đủ mọi lỗi có thể có. Chưa có gold nên không xác định được n_bad/n, không khẳng định tỷ lệ lỗi ≤ 5% hay accuracy thuộc tính ≥ 98%. Release chỉ là đề xuất theo bằng chứng nội bộ; quyết định chấm và yêu cầu Hold/Rework theo rubric thuộc Coach.
 
 Belt chưa có gold nên không tính accuracy. Nhóm điền theo bằng chứng nhìn thấy và mong Coach duyệt tay.
 
 ## Phân công và lệnh chạy lại
 
 Phân công: [TEAM.md](../../TEAM.md). Bản nháp và bản độc lập để đối chiếu nằm trong `exports/independent/`. Bốn XML nộp nằm trong `exports/before/` và `exports/after/`.
+
+### Xuất lại và kiểm tra bản bàn giao
+
+Đã nhập và xuất lại bốn bản qua CVAT local 2.81.0, định dạng CVAT for images 1.1, không kèm ảnh:
+
+| Bản | Task local |
+|---|---|
+| Before OMS | http://localhost:8080/tasks/63 |
+| Before Pose | http://localhost:8080/tasks/64 |
+| After OMS | http://localhost:8080/tasks/65 |
+| After Pose | http://localhost:8080/tasks/66 |
+
+Sau export, bỏ toàn bộ meta và so sánh theo tên/kích thước ảnh, lớp, tọa độ box, thuộc tính, cờ occluded, ID/tọa độ/trạng thái điểm pose. Cả bốn bản bảo toàn nội dung nhãn so với XML tổng hợp ban đầu; ID nội bộ/thứ tự XML không dùng làm khóa so sánh, tọa độ outside không có ý nghĩa. ZIP CVAT và bản sao đối chiếu chỉ lưu cục bộ trong work/final_cvat_roundtrip, không đưa lên fork.
+
+Codex đã hỗ trợ rà box trên cả 20 ảnh và các điểm pose trên 8 ảnh bằng bản hiển thị tăng sáng cục bộ. Đây là bước hỗ trợ kiểm tra ảnh, không phải xác nhận độc lập của thành viên hoặc đối chiếu gold. Hai rủi ro w10 và w13 được giữ nguyên ghi chú để Coach duyệt.
 
 Chạy từ gốc fork, trong `.venv` (PowerShell có thể thay `python` bằng `.\.venv\Scripts\python.exe`):
 
